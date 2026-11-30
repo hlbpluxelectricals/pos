@@ -41,3 +41,26 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 
 ## Features
 Dashboard with any period (today … custom range) · POS with barcode entry, discounts, split payments, hold/resume · receipts (58mm/80mm/A4, searchable numbers like `HLB-000232`) · refunds, change order user, delete order (permission + audit) · inventory with shop/warehouse stock and adjustments · customers, suppliers, expenses · CSV/Excel/JSON import with column mapping · reports with PDF/Excel/CSV export · users, roles, granular and Premium POS permissions · audit log · light/dark mode.
+
+## Customer & product records
+- **Customers → click a name**: full record with purchases (every receipt and item), products bought, loyalty points history and the credit account ledger. Edit details, set the **credit limit** (needs the *Set customer credit limits* permission), receive payments, adjust points.
+- **Credit sales**: choose *Credit* at the POS for a customer; it is blocked above the available credit (limit minus balance). Part-payment now is supported.
+- **Loyalty**: earn 1 point per GH₵ X and redeem at the POS (X and the point value are set in Settings). Refunds and deleted orders reverse points and credit.
+- **Inventory → click a product**: stock history (every sale, refund, adjustment, import), sales by receipt, and which customers bought it. Edit name, category, SKU/barcode, unit, prices and reorder level; quantities change only through *Adjust stock*.
+- Past receipts always keep the price and product name they were sold at.
+
+## Product columns and the stock register
+- **Inventory → Products**: choose which columns to show with **Columns** (SKU, supplier, shelf/location, cost, price, shop, warehouse, total, total in, total out, reorder level, expiry, date added, status). Click a price, cost, reorder level or location in the table to edit it in place (Enter saves, Esc cancels; below-cost prices are refused).
+- **Receive stock** (supplier, invoice no., unit cost, shop or warehouse, optional weighted-average cost and supplier balance) and **Issue stock** (damaged, expired, lost, returned, internal use, samples) record every entry and exit. Sales, refunds, imports, adjustments and deleted products are recorded too.
+- **Inventory → Stock register**: every movement for every product with In / Out / balance after, reference (receipts link through), party (supplier or customer), who did it. Filter by period, entries/exits/type, or search; export CSV/Excel.
+- Each product's own page shows its full history with total in and total out.
+
+## Menus
+- **Products** is its own menu (like Customers): product list, add/edit/delete, columns, inline editing, and each product's record.
+- **Inventory** is for stock: totals (retail and all), shop vs warehouse, receive / issue / adjust stock, and the stock register.
+- **Customers** now record a location (area / town) when added; it shows in the table, search and the customer record.
+- **+ New** (top bar) is the shortcut menu: New sale, Add product, Add customer, Receive/Issue stock, Record expense. Items appear according to each user's permissions.
+- **Dashboard** is for monitoring only: sales for any period, profit, needs-attention list (stock, expiry, credit limits, money owed, refunds and deleted orders), stock health, system overview, payment methods, top products and customers, recent orders, recent activity, recent stock movements and credit watch.
+
+## Product categories
+**Products → Categories** lists every category with its product count, units in stock and retail value. Add, rename (all its products move with it) and delete (only when it has no products). Categories can also be created while adding or editing a product, or from **+ New → Add category**. Use the category filter above the product list, or click a category name to see its products. Duplicates (ignoring upper/lower case) are refused, and every change is audit-logged.
